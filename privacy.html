@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gizlilik politikaları · Basic Studio</title>
+<meta name="description" content="Basic Studio oyun ve uygulamalarının gizlilik politikaları · Privacy policies of Basic Studio games and apps.">
+<meta name="theme-color" content="#0b0d14">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d14;--bg2:#11141d;--card:#161a25;--line:#252a38;--ink:#eef1f7;--mute:#9aa3b5;--acc:#ffb020;--acc2:#7c5cff;--ok:#34d399;--pix:'Silkscreen',ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Rubik',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+html[lang=tr] [data-l=en], html[lang=en] [data-l=tr]{display:none!important}
+header{position:sticky;top:0;z-index:20;background:rgba(11,13,20,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--pix);font-size:18px;letter-spacing:.06em}
+.brand img{width:38px;height:38px;border-radius:9px;background:#000}
+.lang{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mute);font:600 13px 'Rubik',sans-serif;padding:6px 11px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--acc);color:#1b1200}
+.kick{font-family:var(--pix);font-size:12px;letter-spacing:.14em;color:var(--acc2);display:block;margin-bottom:8px}
+h1{font-size:clamp(28px,5vw,44px);margin:0 0 12px;letter-spacing:-.01em;line-height:1.15}
+.lead{color:var(--mute);margin:0 0 36px;max-width:640px}
+main{padding:64px 0 40px}
+.list{display:grid;gap:16px}
+.item{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.item img,.item .ic{width:64px;height:64px;border-radius:16px;flex:none}
+.ic{display:grid;place-items:center;background:linear-gradient(135deg,#2f855a,#1c4532)}
+.ic svg{width:36px;height:36px}
+.item h2{font-size:19px;margin:0 0 2px}
+.item small{color:var(--mute);font-size:14px}
+.links{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.links a{font-size:14px;font-weight:500;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg2)}
+.links a:hover{border-color:var(--acc);color:var(--acc)}
+.links span{font-size:14px;color:var(--mute);padding:6px 0}
+.note{margin-top:36px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px;color:var(--mute)}
+.note b{color:var(--ink)}
+.note a{color:var(--acc)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0 36px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
+@media (max-width:520px){.item{align-items:flex-start;padding:18px}.item img,.item .ic{width:52px;height:52px;border-radius:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/img/basic-studio-logo.png" alt="">BASIC STUDIO</a>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" data-set="tr" aria-pressed="true">TR</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <span class="kick">// PRIVACY</span>
+    <h1 data-l="tr">Gizlilik politikaları</h1><h1 data-l="en">Privacy policies</h1>
+    <p class="lead" data-l="tr">Her oyunumuzun ve uygulamamızın hangi bilgileri nasıl kullandığını burada bulabilirsiniz. Kısaca: hesap açtırmıyoruz, ad, e-posta ya da telefon numarası toplamıyoruz.</p>
+    <p class="lead" data-l="en">Here you can see what information each of our games and apps uses and how. In short: no accounts, and we never collect your name, e-mail or phone number.</p>
+
+    <div class="list">
+      <div class="item">
+        <img src="assets/img/phone-shop-icon.webp" alt="">
+        <div>
+          <h2 data-l="tr">Telefon Dükkanı Simülatörü</h2><h2 data-l="en">Phone Shop Simulator</h2>
+          <small>com.basicstudio.telefoncusim</small>
+          <div class="links"><a href="phone-shop-simulator-privacy.html">Türkçe · English</a></div>
+        </div>
+      </div>
+      <div class="item">
+        <img src="assets/img/ariza-icon.webp" alt="">
+        <div>
+          <h2>Fabrikadan Kaçış: ARIZA</h2>
+          <small>com.basicstudio.ariza</small>
+          <div class="links"><a href="ariza-privacy.html#tr">Türkçe</a><a href="ariza-privacy.html#en">English</a></div>
+        </div>
+      </div>
+      <div class="item">
+        <img src="assets/img/dolmigo-icon.webp" alt="">
+        <div>
+          <h2>Dolmigo</h2>
+          <small>com.basicstudio.dolmigo</small>
+          <div class="links"><a href="dolmigo/gizlilik.html">Türkçe</a><a href="dolmigo/privacy.html">English</a><a href="dolmigo/datenschutz.html">Deutsch</a><a href="dolmigo/konfidentsialnost.html">Русский</a></div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none"><path d="M8 22 24 10l16 12" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><path d="M13 20v17h22V20" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><rect x="20.5" y="26" width="7" height="11" rx="1" fill="#ffd166"/></svg></div>
+        <div>
+          <h2 data-l="tr">Muhtar Simülatörü</h2><h2 data-l="en">Neighborhood Chief Simulator</h2>
+          <small data-l="tr">Yakında</small><small data-l="en">Coming soon</small>
+          <div class="links"><span data-l="tr">Gizlilik politikası oyun yayına çıkınca burada olacak.</span><span data-l="en">The privacy policy will be published here at launch.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <p data-l="tr" style="margin:0"><b>Sorunuz mu var?</b> Verileriniz ya da bu politikalar hakkında bize <a href="mailto:basicstudio.support@gmail.com">basicstudio.support@gmail.com</a> adresinden yazabilirsiniz.</p>
+      <p data-l="en" style="margin:0"><b>Questions?</b> Write to us about your data or these policies at <a href="mailto:basicstudio.support@gmail.com">basicstudio.support@gmail.com</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr">2026</span> Basic Studio</div>
+    <a href="./"><span data-l="tr">← Ana sayfa</span><span data-l="en">← Home</span></a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='bs-lang', lang;
+  try{lang=localStorage.getItem(KEY)}catch(e){}
+  if(lang!=='tr'&&lang!=='en') lang=(navigator.language||'').toLowerCase().indexOf('tr')===0?'tr':'en';
+  function set(l){
+    root.lang=l;
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
+    document.title=l==='tr'?'Gizlilik politikaları · Basic Studio':'Privacy policies · Basic Studio';
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){
+    try{localStorage.setItem(KEY,b.dataset.set)}catch(e){} set(b.dataset.set);
+  })});
+  set(lang);
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
