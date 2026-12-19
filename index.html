@@ -103,11 +103,10 @@ section{padding:88px 0 20px}
 
 /* yakında */
 .soon-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.soon-grid>:only-child{grid-column:1/-1;max-width:640px}
 .soon-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;position:relative;overflow:hidden}
 .soon-card::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(rgba(124,92,255,.22),transparent 70%)}
 .soon-card p{color:var(--mute);margin:0}
-.muhtar-ic{width:76px;height:76px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#2f855a,#1c4532);box-shadow:0 8px 24px rgba(0,0,0,.4)}
-.muhtar-ic svg{width:44px;height:44px}
 @media (max-width:760px){.soon-grid{grid-template-columns:1fr}}
 
 /* hakkımızda */
@@ -178,7 +177,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="stats">
     <div><b>4</b><span data-l="tr">oyun ve uygulama</span><span data-l="en">games &amp; apps</span></div>
     <div><b>12</b><span data-l="tr">dile kadar destek</span><span data-l="en">languages supported</span></div>
-    <div><b>2</b><span data-l="tr">Google Play'de yayında</span><span data-l="en">live on Google Play</span></div>
+    <div><b>3</b><span data-l="tr">Google Play'de yayında</span><span data-l="en">live on Google Play</span></div>
     <div><b>TR</b><span data-l="tr">Türkiye'de geliştirildi</span><span data-l="en">made in Türkiye</span></div>
   </div>
 </div>
@@ -256,21 +255,45 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
       <div class="shots" data-shots="ariza" data-n="5"></div>
     </article>
 
+    <article class="game">
+      <div class="info">
+        <div class="ghead"><img src="assets/img/muhtar-icon.webp" alt="">
+          <div><h3 data-l="tr">Muhtar Simülatörü</h3><h3 data-l="en">Neighborhood Chief Simulator</h3>
+            <small data-l="tr">3D yönetim simülasyonu</small><small data-l="en">3D management simulation</small><br>
+            <span class="pill" data-l="tr">Yayında</span><span class="pill" data-l="en">Out now</span></div></div>
+        <p data-l="tr">Mahallenin yeni muhtarı sensin! Belge ver, mührü bas, sahte belgeyi yakala, komşuları barıştır, sokak sorunlarını çöz ve dönem sonunda seçimi kazan. Muhtarlıktan başla, ilçe belediye başkanlığından valiliğe kadar yüksel.</p>
+        <p data-l="en">You're the new neighborhood chief! Issue documents, stamp them, catch forgeries, settle feuds between neighbors, fix street problems and win the next election. Start at the chief's office and rise all the way to governor.</p>
+        <ul class="feats" data-l="tr">
+          <li>Belge masası: ikametgâh, hayat belgesi, tebligat; hilecileri yakala</li>
+          <li>Mahalleyi gez, sorunları çöz, komşu kavgalarına hakem ol</li>
+          <li>Seçim, miting, anket ve rakip aday; projelerle mahalleni büyüt</li>
+          <li>Kariyer: belediye başkanlığı, kaymakamlık, valilik; makam ligleri</li>
+          <li>Hikâye modu "Karanfil": gizem, kumpas ve uzun ara sahneler</li>
+        </ul>
+        <ul class="feats" data-l="en">
+          <li>The document desk: residence, proof of life, notices; catch the cheaters</li>
+          <li>Walk the neighborhood, fix problems and referee neighbor feuds</li>
+          <li>Elections, rallies, polls and a rival; grow your neighborhood with projects</li>
+          <li>Career: mayor, district governor, governor; office leagues</li>
+          <li>Story mode "Carnation": mystery, a frame-up and long cutscenes</li>
+        </ul>
+        <div class="btns">
+          <a class="btn pri" href="https://play.google.com/store/apps/details?id=com.basicstudio.muhtarsim" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.6v18.8c0 .5.6.9 1.1.6L20.6 13c.5-.3.5-1 0-1.3L5.1 2c-.5-.3-1.1.1-1.1.6z"/></svg>
+            <span data-l="tr">Google Play'den indir</span><span data-l="en">Get it on Google Play</span></a>
+        </div>
+        <div class="small"><a href="muhtar-simulator-privacy.html"><span data-l="tr">Gizlilik politikası</span><span data-l="en">Privacy policy</span></a></div>
+      </div>
+      <div class="shots" data-shots="muhtar" data-n="6" data-bylang></div>
+    </article>
+
     <div class="sh" style="margin-top:64px">
       <div><span class="kick">// COMING SOON</span>
         <h2 data-l="tr">Çok yakında</h2><h2 data-l="en">Coming soon</h2></div>
-      <p data-l="tr">İkisi de Google Play test aşamasında. Yayına çıkınca burada olacak.</p>
-      <p data-l="en">Both are in Google Play testing and will be listed here at launch.</p>
+      <p data-l="tr">Google Play test aşamasında. Yayına çıkınca burada olacak.</p>
+      <p data-l="en">In Google Play testing and will be listed here at launch.</p>
     </div>
     <div class="soon-grid">
-      <div class="soon-card">
-        <div class="ghead"><div class="muhtar-ic"><svg viewBox="0 0 48 48" fill="none"><path d="M8 22 24 10l16 12" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><path d="M13 20v17h22V20" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><rect x="20.5" y="26" width="7" height="11" rx="1" fill="#ffd166"/><path d="M24 4v6" stroke="#ffd166" stroke-width="3"/><path d="M24 4h8l-2 2.5L32 9h-8" fill="#e53e3e"/></svg></div>
-          <div><h3 data-l="tr">Muhtar Simülatörü</h3><h3 data-l="en">Neighborhood Chief Simulator</h3>
-            <small data-l="tr">3D yönetim simülasyonu</small><small data-l="en">3D management simulation</small><br>
-            <span class="pill soon" data-l="tr">Yakında</span><span class="pill soon" data-l="en">Coming soon</span></div></div>
-        <p data-l="tr">Bir mahallede muhtar olarak başla, adım adım yüksel. Belge ver, sorunları çöz, komşuları barıştır, etkinlik düzenle ve dönem sonunda seçimi kazan.</p>
-        <p data-l="en">Start as the chief of one neighborhood and rise step by step. Issue documents, solve problems, settle disputes between neighbors, host events and win the next election.</p>
-      </div>
       <div class="soon-card">
         <div class="ghead"><img src="assets/img/dolmigo-icon.webp" alt="">
           <div><h3>Dolmigo</h3>
@@ -332,6 +355,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
     <div class="links">
       <a href="phone-shop-simulator-privacy.html"><span data-l="tr">Telefon Dükkanı · Gizlilik</span><span data-l="en">Phone Shop · Privacy</span></a>
       <a href="ariza-privacy.html">ARIZA · <span data-l="tr">Gizlilik</span><span data-l="en">Privacy</span></a>
+      <a href="muhtar-simulator-privacy.html"><span data-l="tr">Muhtar Simülatörü · Gizlilik</span><span data-l="en">Neighborhood Chief · Privacy</span></a>
       <a href="dolmigo/gizlilik.html" data-l="tr">Dolmigo · Gizlilik</a><a href="dolmigo/privacy.html" data-l="en">Dolmigo · Privacy</a>
       <a href="privacy.html"><span data-l="tr">Tüm gizlilik politikaları</span><span data-l="en">All privacy policies</span></a>
       <a href="mailto:basicstudio.support@gmail.com"><span data-l="tr">İletişim</span><span data-l="en">Contact</span></a>
