@@ -5,13 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Basic Studio · Oyun ve uygulama stüdyosu</title>
 <meta name="description" content="Basic Studio, Türkiye'den bağımsız bir oyun ve uygulama stüdyosu. Telefon Dükkanı Simülatörü, Fabrikadan Kaçış: ARIZA, Muhtar Simülatörü ve Dolmigo.">
+<link rel="canonical" href="https://basicstudiogames.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Basic Studio">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Basic Studio">
 <meta property="og:description" content="Türkiye'den bağımsız oyun ve uygulama stüdyosu · Independent game & app studio from Türkiye">
 <meta property="og:image" content="https://basicstudiogames.github.io/assets/img/og-banner.jpg">
 <meta property="og:url" content="https://basicstudiogames.github.io/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Basic Studio">
+<meta name="twitter:description" content="Türkiye'den bağımsız oyun ve uygulama stüdyosu · Independent game & app studio from Türkiye">
+<meta name="twitter:image" content="https://basicstudiogames.github.io/assets/img/og-banner.jpg">
 <meta name="theme-color" content="#0b0d14">
 <link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/basic-studio-logo.png">
+<link rel="preload" as="image" href="assets/img/basic-studio-logo.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Basic Studio","url":"https://basicstudiogames.github.io/","logo":"https://basicstudiogames.github.io/assets/img/basic-studio-logo.png","email":"basicstudio.support@gmail.com","sameAs":["https://play.google.com/store/apps/dev?id=7669981925310644929"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -35,12 +48,28 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,13,20,.82);backdrop-f
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--pix);font-size:18px;letter-spacing:.06em}
 .brand img{width:38px;height:38px;border-radius:9px;background:#000}
 nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+.navlinks{display:flex;gap:22px;align-items:center}
 nav a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
 nav a:hover{color:var(--ink)}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{background:none;border:0;color:var(--mute);font:600 13px 'Rubik',sans-serif;padding:6px 11px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--acc);color:#1b1200}
-@media (max-width:640px){nav a{display:none}}
+.menu-btn{display:none;width:40px;height:40px;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);cursor:pointer;padding:0}
+.menu-btn svg{width:20px;height:20px}
+.menu-btn .x,header.open .menu-btn .burger{display:none}
+header.open .menu-btn .x{display:block}
+@media (max-width:640px){
+  nav{gap:10px}
+  .menu-btn{display:grid}
+  .navlinks{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(11,13,20,.97);border-bottom:1px solid var(--line);padding:8px 20px 14px}
+  header.open .navlinks{display:flex}
+  .navlinks a{padding:13px 4px;font-size:17px;border-bottom:1px solid var(--line)}
+  .navlinks a:last-child{border-bottom:0}
+}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--acc);color:#1b1200;padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+section[id]{scroll-margin-top:72px}
 
 /* giriş */
 .hero{position:relative;padding:96px 0 84px;overflow:hidden}
@@ -115,6 +144,7 @@ section{padding:88px 0 20px}
 .val i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,176,32,.12);color:var(--acc);font-style:normal;font-family:var(--pix);font-size:20px;margin-bottom:14px}
 .val h4{margin:0 0 6px;font-size:18px}
 .val p{margin:0;color:var(--mute);font-size:15px}
+.val p a{color:var(--acc)}
 @media (max-width:820px){.about{grid-template-columns:1fr}}
 
 /* iletişim */
@@ -138,17 +168,24 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 </style>
 </head>
 <body>
+<a class="skip" href="#games"><span data-l="tr">İçeriğe geç</span><span data-l="en">Skip to content</span></a>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top"><img src="assets/img/favicon.png" alt="">BASIC STUDIO</a>
-    <nav>
-      <a href="#games"><span data-l="tr">Oyunlar</span><span data-l="en">Games</span></a>
-      <a href="#about"><span data-l="tr">Hakkımızda</span><span data-l="en">About</span></a>
-      <a href="#contact"><span data-l="tr">İletişim</span><span data-l="en">Contact</span></a>
-      <a href="privacy.html"><span data-l="tr">Gizlilik</span><span data-l="en">Privacy</span></a>
+    <a class="brand" href="#top"><img src="assets/img/favicon.png" alt="" width="38" height="38">BASIC STUDIO</a>
+    <nav aria-label="Menü / Menu">
+      <div class="navlinks" id="navlinks">
+        <a href="#games"><span data-l="tr">Oyunlar</span><span data-l="en">Games</span></a>
+        <a href="#about"><span data-l="tr">Hakkımızda</span><span data-l="en">About</span></a>
+        <a href="#contact"><span data-l="tr">İletişim</span><span data-l="en">Contact</span></a>
+        <a href="privacy.html"><span data-l="tr">Gizlilik</span><span data-l="en">Privacy</span></a>
+      </div>
       <div class="lang" role="group" aria-label="Dil / Language">
         <button type="button" data-set="tr">TR</button><button type="button" data-set="en">EN</button>
       </div>
+      <button type="button" class="menu-btn" aria-controls="navlinks" aria-expanded="false" aria-label="Menü / Menu">
+        <svg class="burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </nav>
   </div>
 </header>
@@ -157,19 +194,19 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 <div class="hero">
   <div class="wrap">
     <div>
-      <span class="tag">GAME &amp; APP STUDIO</span>
+      <span class="tag"><span data-l="tr">OYUN &amp; UYGULAMA STÜDYOSU</span><span data-l="en">GAME &amp; APP STUDIO</span></span>
       <h1 data-l="tr">Küçük stüdyo, <em>büyük eğlence.</em></h1>
       <h1 data-l="en">Small studio, <em>big fun.</em></h1>
       <p class="lead" data-l="tr">Basic Studio, Türkiye'den bağımsız bir oyun ve uygulama stüdyosu. Oynaması kolay, bırakması zor simülasyon ve bulmaca oyunları ile günlük hayatı kolaylaştıran uygulamalar yapıyoruz.</p>
       <p class="lead" data-l="en">Basic Studio is an independent game and app studio from Türkiye. We make simulation and puzzle games that are easy to pick up and hard to put down, plus apps that make everyday life easier.</p>
       <div class="btns">
         <a class="btn pri" href="#games"><span data-l="tr">Oyunlarımızı keşfet</span><span data-l="en">Explore our games</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
         <a class="btn" href="https://play.google.com/store/apps/dev?id=7669981925310644929" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.6v18.8c0 .5.6.9 1.1.6L20.6 13c.5-.3.5-1 0-1.3L5.1 2c-.5-.3-1.1.1-1.1.6z"/></svg>Google Play</a>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.6.9 1.1.6L20.6 13c.5-.3.5-1 0-1.3L5.1 2c-.5-.3-1.1.1-1.1.6z"/></svg>Google Play</a>
       </div>
     </div>
-    <div class="logo-box"><img src="assets/img/basic-studio-logo.png" alt="Basic Studio"></div>
+    <div class="logo-box"><img src="assets/img/basic-studio-logo.png" alt="Basic Studio" width="256" height="256"></div>
   </div>
 </div>
 
@@ -185,7 +222,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 <section id="games">
   <div class="wrap">
     <div class="sh">
-      <div><span class="kick">// GAMES</span>
+      <div><span class="kick"><span data-l="tr">// OYUNLAR</span><span data-l="en">// GAMES</span></span>
         <h2 data-l="tr">Oyunlarımız</h2><h2 data-l="en">Our games</h2></div>
       <p data-l="tr">Hepsi ücretsiz, Android'de oynanabilir. Fikirlerinizi oyunların içindeki öneri bölümünden bize iletebilirsiniz.</p>
       <p data-l="en">All free to play on Android. Send us your ideas from the feedback section inside each game.</p>
@@ -193,7 +230,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 
     <article class="game">
       <div class="info">
-        <div class="ghead"><img src="assets/img/phone-shop-icon.webp" alt="">
+        <div class="ghead"><img src="assets/img/phone-shop-icon.webp" alt="" width="76" height="76" decoding="async">
           <div><h3 data-l="tr">Telefon Dükkanı Simülatörü</h3><h3 data-l="en">Phone Shop Simulator</h3>
             <small data-l="tr">3D işletme simülasyonu</small><small data-l="en">3D business simulation</small><br>
             <span class="pill" data-l="tr">Yayında</span><span class="pill" data-l="en">Out now</span></div></div>
@@ -215,7 +252,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
         </ul>
         <div class="btns">
           <a class="btn pri" href="https://play.google.com/store/apps/details?id=com.basicstudio.telefoncusim" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.6v18.8c0 .5.6.9 1.1.6L20.6 13c.5-.3.5-1 0-1.3L5.1 2c-.5-.3-1.1.1-1.1.6z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.6.9 1.1.6L20.6 13c.5-.3.5-1 0-1.3L5.1 2c-.5-.3-1.1.1-1.1.6z"/></svg>
             <span data-l="tr">Google Play'den indir</span><span data-l="en">Get it on Google Play</span></a>
         </div>
         <div class="small"><a href="phone-shop-simulator-privacy.html"><span data-l="tr">Gizlilik politikası</span><span data-l="en">Privacy policy</span></a></div>
@@ -225,7 +262,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 
     <article class="game rev">
       <div class="info">
-        <div class="ghead"><img src="assets/img/ariza-icon.webp" alt="">
+        <div class="ghead"><img src="assets/img/ariza-icon.webp" alt="" width="76" height="76" decoding="async">
           <div><h3>Fabrikadan Kaçış: ARIZA</h3>
             <small data-l="tr">Bulmaca platform oyunu</small><small data-l="en">Puzzle platformer</small><br>
             <span class="pill" data-l="tr">Yayında</span><span class="pill" data-l="en">Out now</span></div></div>
@@ -247,7 +284,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
         </ul>
         <div class="btns">
           <a class="btn pri" href="https://play.google.com/store/apps/details?id=com.basicstudio.ariza" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.6v18.8c0 .5.6.9 1.1.6L20.6 13c.5-.3.5-1 0-1.3L5.1 2c-.5-.3-1.1.1-1.1.6z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.6.9 1.1.6L20.6 13c.5-.3.5-1 0-1.3L5.1 2c-.5-.3-1.1.1-1.1.6z"/></svg>
             <span data-l="tr">Google Play'den indir</span><span data-l="en">Get it on Google Play</span></a>
         </div>
         <div class="small"><a href="ariza-privacy.html"><span data-l="tr">Gizlilik politikası</span><span data-l="en">Privacy policy</span></a></div>
@@ -257,7 +294,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 
     <article class="game">
       <div class="info">
-        <div class="ghead"><img src="assets/img/muhtar-icon.webp" alt="">
+        <div class="ghead"><img src="assets/img/muhtar-icon.webp" alt="" width="76" height="76" decoding="async">
           <div><h3 data-l="tr">Muhtar Simülatörü</h3><h3 data-l="en">Neighborhood Chief Simulator</h3>
             <small data-l="tr">3D yönetim simülasyonu</small><small data-l="en">3D management simulation</small><br>
             <span class="pill" data-l="tr">Yayında</span><span class="pill" data-l="en">Out now</span></div></div>
@@ -279,7 +316,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
         </ul>
         <div class="btns">
           <a class="btn pri" href="https://play.google.com/store/apps/details?id=com.basicstudio.muhtarsim" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.6v18.8c0 .5.6.9 1.1.6L20.6 13c.5-.3.5-1 0-1.3L5.1 2c-.5-.3-1.1.1-1.1.6z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.6.9 1.1.6L20.6 13c.5-.3.5-1 0-1.3L5.1 2c-.5-.3-1.1.1-1.1.6z"/></svg>
             <span data-l="tr">Google Play'den indir</span><span data-l="en">Get it on Google Play</span></a>
         </div>
         <div class="small"><a href="muhtar-simulator-privacy.html"><span data-l="tr">Gizlilik politikası</span><span data-l="en">Privacy policy</span></a></div>
@@ -288,14 +325,14 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
     </article>
 
     <div class="sh" style="margin-top:64px">
-      <div><span class="kick">// COMING SOON</span>
+      <div><span class="kick"><span data-l="tr">// YAKINDA</span><span data-l="en">// COMING SOON</span></span>
         <h2 data-l="tr">Çok yakında</h2><h2 data-l="en">Coming soon</h2></div>
       <p data-l="tr">Google Play test aşamasında. Yayına çıkınca burada olacak.</p>
       <p data-l="en">In Google Play testing and will be listed here at launch.</p>
     </div>
     <div class="soon-grid">
       <div class="soon-card">
-        <div class="ghead"><img src="assets/img/dolmigo-icon.webp" alt="">
+        <div class="ghead"><img src="assets/img/dolmigo-icon.webp" alt="" width="76" height="76" decoding="async">
           <div><h3>Dolmigo</h3>
             <small data-l="tr">Dolmuş ve rota bulma</small><small data-l="en">Minibus routes &amp; directions</small><br>
             <span class="pill soon" data-l="tr">Yakında</span><span class="pill soon" data-l="en">Coming soon</span></div></div>
@@ -310,7 +347,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 <section id="about">
   <div class="wrap">
     <div class="sh">
-      <div><span class="kick">// ABOUT</span>
+      <div><span class="kick"><span data-l="tr">// HAKKIMIZDA</span><span data-l="en">// ABOUT</span></span>
         <h2 data-l="tr">Basic Studio hakkında</h2><h2 data-l="en">About Basic Studio</h2></div>
       <p data-l="tr">Adımız gibi: basit fikirlerle başlıyor, oyuncularımızla birlikte büyütüyoruz.</p>
       <p data-l="en">Just like our name: we start from simple ideas and grow them together with our players.</p>
@@ -326,8 +363,8 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
         <p data-l="en">Free games, multiple languages and graphics that run smoothly on older phones too.</p></div>
       <div class="val"><i>03</i>
         <h4 data-l="tr">Saygılı ve güvenli</h4><h4 data-l="en">Fair and safe</h4>
-        <p data-l="tr">Kumar yok, hesap açtırmak yok; verileriniz cihazınızda kalır.</p>
-        <p data-l="en">No gambling, no account needed; your data stays on your device.</p></div>
+        <p data-l="tr">Kumar yok, hesap açtırmak yok; oyun kaydınız cihazınızda kalır. Reklamların hangi bilgileri kullandığını <a href="privacy.html">gizlilik sayfalarımızda</a> açıkça yazıyoruz.</p>
+        <p data-l="en">No gambling, no account needed; your save stays on your device. Our <a href="privacy.html">privacy pages</a> explain exactly what data the ads use.</p></div>
     </div>
   </div>
 </section>
@@ -336,7 +373,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="contact">
       <div>
-        <span class="kick">// CONTACT</span>
+        <span class="kick"><span data-l="tr">// İLETİŞİM</span><span data-l="en">// CONTACT</span></span>
         <h2 data-l="tr">Bize yazın</h2><h2 data-l="en">Get in touch</h2>
         <p data-l="tr">Soru, öneri, hata bildirimi ya da iş birliği için e-posta gönderin. Genellikle birkaç gün içinde yanıt veriyoruz.</p>
         <p data-l="en">Send us an e-mail for questions, ideas, bug reports or partnerships. We usually reply within a few days.</p>
@@ -378,19 +415,32 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){
     try{localStorage.setItem(KEY,b.dataset.set)}catch(e){} set(b.dataset.set);
   })});
+  // telefon menüsü
+  var hdr=document.querySelector('header'), mb=document.querySelector('.menu-btn');
+  function menu(open){hdr.classList.toggle('open',open);mb.setAttribute('aria-expanded',open)}
+  mb.addEventListener('click',function(){menu(!hdr.classList.contains('open'))});
+  document.querySelectorAll('.navlinks a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&hdr.classList.contains('open')){menu(false);mb.focus()}});
+  window.addEventListener('resize',function(){if(window.innerWidth>640)menu(false)});
   // ekran görüntüsü galerisi
+  var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){e.target._vis=e.isIntersecting})}):null;
   function build(el){
     var n=+el.dataset.n, base='assets/img/'+el.dataset.shots+'-'+(el.hasAttribute('data-bylang')?lang+'-':'');
     var cur=+(el.dataset.cur||1);
-    el.innerHTML='<img class="main" alt="" loading="lazy" width="1280" height="720"><div class="thumbs"></div>';
+    var h=el.closest('article').querySelector('h3[data-l="'+lang+'"], h3:not([data-l])');
+    var name=h?h.textContent:'', word=lang==='tr'?' ekran görüntüsü ':' screenshot ';
+    el.innerHTML='<img class="main" alt="" loading="lazy" decoding="async" width="1280" height="720"><div class="thumbs"></div>';
     var main=el.querySelector('.main'), th=el.querySelector('.thumbs');
-    function show(i){cur=i;el.dataset.cur=i;main.src=base+i+'.webp';
+    function show(i){cur=i;el.dataset.cur=i;main.src=base+i+'.webp';main.alt=name+word+i+'/'+n;
       th.querySelectorAll('button').forEach(function(b,k){b.setAttribute('aria-current',k+1===i)})}
     for(var i=1;i<=n;i++)(function(i){
       var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(lang==='tr'?'Görsel ':'Image ')+i);
-      b.innerHTML='<img src="'+base+i+'.webp" alt="" loading="lazy">';b.onclick=function(){show(i);clearInterval(el._t)};th.appendChild(b)})(i);
+      b.innerHTML='<img src="'+base+i+'.webp" alt="" loading="lazy" decoding="async" width="1280" height="720">';b.onclick=function(){show(i);clearInterval(el._t)};th.appendChild(b)})(i);
     show(cur);
-    clearInterval(el._t); el._t=setInterval(function(){show(cur%n+1)},4500);
+    clearInterval(el._t);
+    if(io&&!el._obs){io.observe(el);el._obs=1}
+    if(!calm) el._t=setInterval(function(){if(el._vis!==false&&!document.hidden)show(cur%n+1)},4500);
   }
   document.getElementById('yr').textContent=new Date().getFullYear();
   set(lang);
