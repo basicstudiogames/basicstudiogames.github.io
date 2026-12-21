@@ -1,0 +1,95 @@
+/* Basic Studio · gizlilik sayfaları ortak tema */
+:root{
+  --bg:#0b0d14;--bg2:#11141d;--card:#161a25;--line:#252a38;--ink:#eef1f7;--text:#c9d0dd;--mute:#9aa3b5;
+  --acc:#ffb020;--acc2:#7c5cff;--r:20px;--pix:'Silkscreen',ui-monospace,monospace
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Rubik',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:420px;pointer-events:none;z-index:-1;background:radial-gradient(560px 300px at 85% 0%,rgba(124,92,255,.22),transparent 70%),radial-gradient(480px 260px at 0% 10%,rgba(255,176,32,.10),transparent 70%)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+
+/* üst çubuk */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,13,20,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--pix);font-size:17px;letter-spacing:.06em;white-space:nowrap}
+.brand img{width:34px;height:34px;border-radius:8px;background:#000}
+.home{margin-left:auto;color:var(--mute);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+.home:hover{color:var(--ink)}
+
+/* giriş kartı */
+.intro{display:flex;align-items:center;gap:20px;margin:48px 0 26px}
+.intro img{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.45);flex:none}
+.kick{font-family:var(--pix);font-size:12px;letter-spacing:.14em;color:var(--acc2);display:block;margin-bottom:6px}
+.app{margin:0;font-size:clamp(24px,4.2vw,36px);font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.app small{display:block;font-size:15px;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:4px}
+
+/* dil sekmeleri */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.tabs a{text-decoration:none;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--mute)}
+.tabs a:hover{color:var(--ink);border-color:#3a4155}
+.tabs a[aria-current=true]{background:var(--acc);border-color:var(--acc);color:#1b1200}
+
+/* belge */
+.doc{margin-bottom:56px}
+.js .doc:not(.on){display:none}
+.doc-head{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;margin-bottom:22px}
+.doc-head h1{margin:0 0 6px;font-size:clamp(21px,3vw,28px);line-height:1.25;letter-spacing:-.01em}
+.doc-head .meta{margin:0;color:var(--mute);font-size:14.5px;overflow-wrap:anywhere}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+
+.toc{position:sticky;top:80px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px}
+.toc summary{cursor:pointer;font-family:var(--pix);font-size:12px;letter-spacing:.12em;color:var(--acc);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"+";font-family:'Rubik',sans-serif;font-size:18px;color:var(--mute)}
+.toc[open] summary::after{content:"–"}
+.toc ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px;counter-reset:t}
+.toc li{counter-increment:t}
+.toc a{display:flex;gap:10px;text-decoration:none;color:var(--mute);padding:6px 8px;border-radius:8px;line-height:1.4}
+.toc a::before{content:counter(t,decimal-leading-zero);font-family:var(--pix);font-size:11px;color:var(--acc);padding-top:2px;flex:none}
+.toc a:hover{background:var(--card);color:var(--ink)}
+
+.body{min-width:0;counter-reset:s}
+.body>.lead{color:var(--text);font-size:17px;margin:0 0 20px;padding:0 4px}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;margin-bottom:16px;scroll-margin-top:80px}
+.blk h2{counter-increment:s;display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:20px;line-height:1.3;color:var(--ink)}
+.blk h2::before{content:counter(s,decimal-leading-zero);flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:rgba(255,176,32,.12);color:var(--acc);font-family:var(--pix);font-size:15px}
+.blk p,.blk li{color:var(--text);max-width:72ch}
+.blk p{margin:0 0 12px}
+.blk>:last-child{margin-bottom:0}
+.blk ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.blk li{display:flex;gap:12px}
+.blk li::before{content:"";flex:none;width:8px;height:8px;margin-top:10px;background:var(--acc);box-shadow:2px 2px 0 rgba(255,176,32,.35)}
+.blk b,.blk strong{color:var(--ink)}
+.blk a{color:var(--acc);text-underline-offset:3px;overflow-wrap:anywhere}
+.blk a:hover{color:#ffc95c}
+.blk code{font-size:.9em;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink);overflow-wrap:anywhere}
+
+/* alt bilgi */
+.foot{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+.foot a{color:var(--mute);text-decoration:none}.foot a:hover{color:var(--ink)}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:16px}
+  .toc{position:static}
+}
+@media (max-width:560px){
+  .intro{margin:30px 0 20px;gap:16px}
+  .intro img{width:64px;height:64px;border-radius:16px}
+  .doc-head,.blk{padding:20px 18px;border-radius:16px}
+  .blk h2{font-size:18px}
+  .blk h2::before{width:32px;height:32px;font-size:13px;border-radius:9px}
+  .home{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  :root{--bg:#fff;--card:#fff;--bg2:#fff;--ink:#000;--text:#111;--mute:#444;--line:#ccc}
+  .top,.tabs,.toc,.foot,body::before{display:none!important}
+  .js .doc:not(.on){display:block}
+  .layout{display:block}
+}
